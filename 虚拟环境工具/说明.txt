@@ -1,0 +1,19 @@
+# 虚拟环境工具 - 说明（K线数据下载项目）
+
+## 用途
+- **check_dependencies.py**：依赖检测、pip 检测、虚拟环境检测。【重要文件，勿删】
+- **虚拟环境初始化适配依赖包.bat**：自动检测/创建虚拟环境，安装项目根目录下 `requirements.txt` 中的依赖。
+
+## 项目适配
+- **项目根目录**：与 `main.py` 同级，即 `虚拟环境工具` 的父目录。
+- **requirements.txt**：位于项目根目录，由本工具的 bat 读取并用于 `pip install -r`。
+- 依赖详见项目根目录 `requirements.txt`（PySide6、qdarkstyle、requests、pandas、pyarrow、pysocks 等）。
+
+## 虚拟环境目录
+- bat 会依次查找并激活：`venv`、`.venv`、`env`、`virtualenv`；若不存在则创建 `venv`。
+- Cursor / VS Code 会识别 `venv`、`env` 等并在终端中自动激活，可一直使用虚拟环境。
+- 除非删除虚拟环境目录，否则会一直处于该虚拟环境中。
+
+## 使用顺序
+1. 运行 `虚拟环境工具\虚拟环境初始化适配依赖包.bat`：创建/激活虚拟环境并安装依赖。
+2. 运行 `run_快速启动.bat` 或 `python main.py` 启动程序。
